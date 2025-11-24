@@ -1,0 +1,106 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void encryptFile();
+void decryptFile();
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n==== File Encryption & Decryption System ====\n");
+        printf("1. Encrypt File\n");
+        printf("2. Decrypt File\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                encryptFile();
+                break;
+            case 2:
+                decryptFile();
+                break;
+            case 3:
+                printf("Exiting program...\n");
+                exit(0);
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+}
+
+void encryptFile() {
+    char inputFile[100], outputFile[100];
+    FILE *fin, *fout;
+    int key, ch;
+
+    printf("Enter input file name to encrypt: ");
+    scanf("%s", inputFile);
+
+    printf("Enter output file name (encrypted): ");
+    scanf("%s", outputFile);
+
+    printf("Enter encryption key (0-255): ");
+    scanf("%d", &key);
+
+    fin = fopen(inputFile, "rb");
+    if (!fin) {
+        printf("Error: Cannot open input file.\n");
+        return;
+    }
+
+    fout = fopen(outputFile, "wb");
+    if (!fout) {
+        printf("Error: Cannot create output file.\n");
+        fclose(fin);
+        return;
+    }
+
+    while ((ch = fgetc(fin)) != EOF) {
+        fputc(ch ^ key, fout); // XOR encryption
+    }
+
+    fclose(fin);
+    fclose(fout);
+
+    printf("File encrypted successfully!\n");
+}
+
+void decryptFile() {
+    char inputFile[100], outputFile[100];
+    FILE *fin, *fout;
+    int key, ch;
+
+    printf("Enter encrypted file name to decrypt: ");
+    scanf("%s", inputFile);
+
+    printf("Enter output file name (decrypted): ");
+    scanf("%s", outputFile);
+
+    printf("Enter encryption key (0-255): ");
+    scanf("%d", &key);
+
+    fin = fopen(inputFile, "rb");
+    if (!fin) {
+        printf("Error: Cannot open encrypted file.\n");
+        return;
+    }
+
+    fout = fopen(outputFile, "wb");
+    if (!fout) {
+        printf("Error: Cannot create output file.\n");
+        fclose(fin);
+        return;
+    }
+
+    while ((ch = fgetc(fin)) != EOF) {
+        fputc(ch ^ key, fout); // XOR decryption (same as encryption)
+    }
+
+    fclose(fin);
+    fclose(fout);
+
+    printf("File decrypted successfully!\n");
+}
